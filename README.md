@@ -430,8 +430,10 @@ Release as a draft. Once the binaries are attached, the release is published, an
 Every push to `main` that doesn't cut a release replaces the
 [`cli-main`](https://github.com/tinify/tinify-tools/releases/tag/cli-main) pre-release with
 the binaries and the npm package of that commit, versioned
-`<last release>-dev+<commit>`, so a fix can be tried before it's released. These
-builds never go to npm.
+`<last release>-dev+<commit>`, so a fix can be tried before it's released. The Release MCP
+workflow does the same for the MCP server's Claude desktop extension and npm package, in
+[`mcp-main`](https://github.com/tinify/tinify-tools/releases/tag/mcp-main). These builds
+never go to npm.
 
 If uploading or publishing a release fails, run the Release CLI workflow by hand with the
 release's tag, and pick that tag under "Use workflow from" too, so the workflow matches
