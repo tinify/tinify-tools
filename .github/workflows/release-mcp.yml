@@ -223,8 +223,8 @@ jobs:
   # in to the com.tinify namespace with DNS authentication, which needs, set up by someone
   # with access to tinify.com's DNS and this repo's secrets:
   #   - a TXT record on tinify.com itself (not on a subdomain) holding the public key of an
-  #     Ed25519 key pair:
-  #       tinify.com. IN TXT "v=MCPv1; k=ed25519; p=<public key, base64>"
+  #     ECDSA P-384 key pair:
+  #       tinify.com. IN TXT "v=MCPv1; k=ecdsap384; p=<compressed public key, base64>"
   #   - an MCP_REGISTRY_PRIVATE_KEY repository secret holding its private key, in hex.
   #     mcp-publisher gets it in its MCP_PRIVATE_KEY environment variable, not as
   #     --private-key, which would show it to every process on the runner.
@@ -286,5 +286,5 @@ jobs:
             fi
             sleep 10
           done
-          mcp-publisher login dns --domain tinify.com
+          mcp-publisher login dns --algorithm ecdsap384 --domain tinify.com
           mcp-publisher publish packages/mcp/server.json
