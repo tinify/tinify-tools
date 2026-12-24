@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.tinify/mcp",
-  "title": "Tinify (TinyPNG) Image Compression",
+  "title": "Tinify",
   "description": "Compress, convert and resize images with the Tinify API (TinyPNG).",
   "version": "1.0.0",
   "websiteUrl": "https://tinypng.com/developers",
@@ -16,7 +16,9 @@
       "identifier": "@tinify/mcp",
       "version": "1.0.0",
       "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
         {
           "name": "TINIFY_API_KEY",
