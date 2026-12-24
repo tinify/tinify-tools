@@ -86,7 +86,7 @@ export function createServer(deps: ServerDeps): McpServer {
   const server = new McpServer(
     {
       name: "tinify",
-      title: "Tinify",
+      title: "Tinify (TinyPNG) Image Compression",
       version: deps.version,
       websiteUrl: "https://tinypng.com/developers",
       icons: [
