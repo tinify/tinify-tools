@@ -223,9 +223,11 @@ jobs:
   # in to the com.tinify namespace with DNS authentication, which needs, set up by someone
   # with access to tinify.com's DNS and this repo's secrets:
   #   - a TXT record on tinify.com itself (not on a subdomain) holding the public key of an
-  #     Ed25519 key pair:
-  #       tinify.com. IN TXT "v=MCPv1; k=ed25519; p=<public key, base64>"
-  #   - an MCP_REGISTRY_PRIVATE_KEY repository secret holding its private key, in hex.
+  #     ECDSA P-384 key pair:
+  #       tinify.com. IN TXT "v=MCPv1; k=ecdsap384; p=<compressed public key, base64>"
+  #   - an MCP_REGISTRY_PRIVATE_KEY secret holding its private key, in hex. It's a secret of
+  #     the mcp-registry environment, not of the repository, so that only runs from main or
+  #     an mcp-v* tag (the environment's deployment branches and tags) can read it.
   #     mcp-publisher gets it in its MCP_PRIVATE_KEY environment variable, not as
   #     --private-key, which would show it to every process on the runner.
   # https://github.com/modelcontextprotocol/registry/blob/v1.8.10/docs/modelcontextprotocol-io/authentication.mdx
@@ -234,6 +236,7 @@ jobs:
     needs: [build, npm]
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.npm.result == 'success' }}
     runs-on: ubuntu-latest
+    environment: mcp-registry
     permissions:
       contents: read
     steps:
@@ -271,7 +274,7 @@ jobs:
             exit 0
           fi
           if [ -z "$MCP_PRIVATE_KEY" ]; then
-            echo "::error::There's no MCP_REGISTRY_PRIVATE_KEY secret (see the registry job's comment)"
+            echo "::error::There's no MCP_REGISTRY_PRIVATE_KEY secret in the mcp-registry environment (see the registry job's comment)"
             exit 1
           fi
           # The registry checks mcpName on npm at once, but npm can take a while to serve a
@@ -286,5 +289,5 @@ jobs:
             fi
             sleep 10
           done
-          mcp-publisher login dns --domain tinify.com
+          mcp-publisher login dns --algorithm ecdsap384 --domain tinify.com
           mcp-publisher publish packages/mcp/server.json
